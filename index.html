@@ -16,10 +16,15 @@
 
   <header>
     <nav class="largura flex min-h-[72px] items-center justify-between gap-3" aria-label="Principal">
-      <a class="marca text-inherit no-underline" href="#painel">
-        <i class="gota" aria-hidden="true"></i>Omni<span>Aqua</span>
-      </a>
-      <span class="online">Demonstração</span>
+      <a class="marca text-inherit no-underline" href="#painel"><i class="gota" aria-hidden="true"></i>Omni<span>Aqua</span></a>
+      <span
+  id="status-dispositivo"
+  class="online status-desconhecido"
+  role="status"
+  aria-live="polite"
+>
+  Verificando conexão...
+</span>
     </nav>
   </header>
 
@@ -30,62 +35,53 @@
     </section>
 
     <div id="bombas" class="grade" role="region" aria-label="Bombas peristálticas"></div>
+    <section class="painel-agendamentos">
+  <h2>Agendamentos cadastrados</h2>
 
-    <!-- Área de agendamentos -->
-    <section class="secao-agendamentos" aria-labelledby="titulo-agendamentos">
-      <div class="cabecalho-secao">
-        <div>
-          <span class="subtitulo-secao">ORGANIZAÇÃO DAS DOSAGENS</span>
-          <h2 id="titulo-agendamentos">Agendamentos</h2>
-          <p>Cadastre e acompanhe os horários das dosagens.</p>
-        </div>
-      </div>
+  <p class="fuso-agendamentos">
+    Horário de Recife
+  </p>
 
-      <form id="form-agendamento" class="form-agendamento">
-        <div class="campo-agendamento">
-          <label for="agendamento-bomba">Solução</label>
-          <select id="agendamento-bomba" name="bomba" required>
-            <option value="1">Cálcio (Ca)</option>
-            <option value="2">Alcalinidade (KH)</option>
-            <option value="3">Magnésio (Mg)</option>
-          </select>
-        </div>
+  <div id="lista-agendamentos" aria-live="polite">
+    Carregando agendamentos...
+  </div>
+</section>
 
-        <div class="campo-agendamento">
-          <label for="agendamento-volume">Quantidade (ml)</label>
-          <input id="agendamento-volume" name="volume" type="number" min="0.01" step="0.01" required>
-        </div>
+<section class="painel-historico">
+  <h2>Histórico de dosagens</h2>
 
-        <div class="campo-agendamento">
-          <label for="agendamento-horario">Horário</label>
-          <input id="agendamento-horario" name="horario" type="time" required>
-        </div>
+  <p class="descricao-historico">
+    Acompanhe as últimas 50 dosagens realizadas.
+  </p>
 
-        <button type="submit" class="botao-agendamento">Adicionar agendamento</button>
-      </form>
+  <p id="status-historico">
+    Carregando histórico...
+  </p>
 
-      <div class="lista-agendamentos">
-        <h3>Dosagens programadas</h3>
-        <div id="lista-agendamentos" aria-live="polite">
-          <p class="mensagem-vazia">Nenhum agendamento cadastrado.</p>
-        </div>
-      </div>
-    </section>
+  <div class="tabela-historico-container">
+    <table class="tabela-historico">
+      <thead>
+        <tr>
+          <th>Data e horário</th>
+          <th>Bomba</th>
+          <th>Solução</th>
+          <th>Volume</th>
+          <th>Tipo</th>
+          <th>Status</th>
+        </tr>
+      </thead>
 
-    <!-- Área de histórico -->
-    <section class="secao-agendamentos secao-historico" aria-labelledby="titulo-historico">
-      <div class="cabecalho-secao">
-        <div>
-          <span class="subtitulo-secao">ACOMPANHAMENTO</span>
-          <h2 id="titulo-historico">Histórico de dosagens</h2>
-          <p>Consulte os registros das dosagens realizadas na demonstração.</p>
-        </div>
-      </div>
+      <tbody id="lista-historico"></tbody>
+    </table>
+  </div>
+</section>
 
-      <div id="lista-historico" class="lista-historico" aria-live="polite">
-        <p class="mensagem-vazia">Nenhuma dosagem registrada.</p>
-      </div>
-    </section>
+<div
+  id="notificacoes-agendadas"
+  role="status"
+  aria-live="polite">
+</div>
+
   </main>
 
   <div id="aviso" role="status" aria-live="polite" aria-atomic="true"></div>
